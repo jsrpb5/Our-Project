@@ -11,20 +11,17 @@ struct Passenger {
     int seatNo;
     int routeIndex;
 };
-
 struct Train {
     char trainName[30];
     char departureTime[10];
     int seats[MAX_SEATS];
 };
 
-/* Available Routes */
 char routes[MAX_ROUTES][50] = {
     "Dhaka - Chittagong",
     "Dhaka - Comilla",
     "Dhaka - Sylhet"
 };
-
 struct Passenger passengers[MAX_SEATS];
 struct Train train;
 int passengerCount = 0;
@@ -84,13 +81,10 @@ void bookTicket() {
         printf("All seats are booked!\n");
         return;
     }
-
-    /* Route Selection */
     printf("\nAvailable Routes:\n");
     for (int i = 0; i < MAX_ROUTES; i++) {
         printf("%d. %s\n", i + 1, routes[i]);
     }
-
     printf("Select Route: ");
     scanf("%d", &routeChoice);
 
@@ -98,7 +92,6 @@ void bookTicket() {
         printf("Invalid route selection!\n");
         return;
     }
-
     displaySeats();
     printf("Enter seat number to book: ");
     scanf("%d", &seat);
@@ -124,7 +117,6 @@ void bookTicket() {
     bookingSummary(passengerCount);
     passengerCount++;
 }
-
 void displaySeats() {
     printf("\nSeat Status:\n");
     for (int i = 0; i < MAX_SEATS; i++) {
@@ -145,14 +137,11 @@ void cancelTicket() {
             passengerCount--;
             printf("Ticket cancelled successfully.\n");
             found = 1;
-            break;
-        }
+            break; }
     }
-
     if (!found)
         printf("Ticket ID not found.\n");
 }
-
 void searchTrain() {
     printf("\nTrain Name: %s\n", train.trainName);
     printf("Departure Time: %s\n", train.departureTime);
@@ -162,12 +151,10 @@ void searchTrain() {
         printf("- %s\n", routes[i]);
     }
 }
-
 void updatePassenger() {
     int id, found = 0;
     printf("Enter Ticket ID to update: ");
     scanf("%d", &id);
-
     for (int i = 0; i < passengerCount; i++) {
         if (passengers[i].ticketID == id) {
             printf("Enter new name: ");
@@ -181,11 +168,9 @@ void updatePassenger() {
             break;
         }
     }
-
     if (!found)
         printf("Ticket ID not found.\n");
 }
-
 void bookingSummary(int index) {
     printf("\n--- Booking Summary ---\n");
     printf("Ticket ID: %d\n", passengers[index].ticketID);
@@ -195,3 +180,4 @@ void bookingSummary(int index) {
     printf("Route: %s\n", routes[passengers[index].routeIndex]);
     printf("Departure: %s\n", train.departureTime);
 }
+
